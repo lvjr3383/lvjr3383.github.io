@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<title>Tesla authorization</title>
+<style>
+ body{font-family:-apple-system,system-ui,sans-serif;max-width:34rem;margin:3rem auto;padding:0 1rem;line-height:1.5;color:#222}
+ code{background:#f2f2f2;padding:.1rem .3rem;border-radius:4px}
+ .ok{color:#0a7d32}.bad{color:#b00020}
+</style>
+</head>
+<body>
+<h1 id="t">Tesla authorization</h1>
+<p id="m">Checking the response from Tesla&hellip;</p>
+<p id="hint"></p>
+<script>
+(function () {
+  var q = new URLSearchParams(location.search);
+  var t = document.getElementById('t'), m = document.getElementById('m'), h = document.getElementById('hint');
+  if (q.get('code')) {
+    t.textContent = 'Authorization received';
+    t.className = 'ok';
+    m.textContent = 'You can close this tab. The assistant will finish connecting your Tesla account.';
+    h.innerHTML = 'If you approved on a different device, copy the full address of this page and give it to the assistant only if asked.';
+  } else if (q.get('error')) {
+    t.textContent = 'Authorization was not completed';
+    t.className = 'bad';
+    m.textContent = 'Tesla reported: ' + q.get('error') + (q.get('error_description') ? ' (' + q.get('error_description') + ')' : '');
+  } else {
+    m.textContent = 'This page is the return address for a personal Tesla Fleet API app. Nothing to do here.';
+  }
+  // The code stays only in this browser's address bar; nothing is sent anywhere from this page.
+})();
+</script>
+</body>
+</html>
